@@ -1,0 +1,44 @@
+503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Traceback (most recent call last):
+  File "C:\Users\Kotian Ansh\OneDrive\Desktop\HarvestConnect-main\HarvestConnect-main\backend\meal_planner.py", line 90, in generate_meal_plan
+    response = client.models.generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kotian Ansh\OneDrive\Desktop\HarvestConnect-main\HarvestConnect-main\backend\venv\Lib\site-packages\google\genai\models.py", line 5644, in generate_content
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kotian Ansh\OneDrive\Desktop\HarvestConnect-main\HarvestConnect-main\backend\venv\Lib\site-packages\google\genai\models.py", line 4306, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kotian Ansh\OneDrive\Desktop\HarvestConnect-main\HarvestConnect-main\backend\venv\Lib\site-packages\google\genai\_api_client.py", line 1401, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kotian Ansh\OneDrive\Desktop\HarvestConnect-main\HarvestConnect-main\backend\venv\Lib\site-packages\google\genai\_api_client.py", line 1237, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kotian Ansh\OneDrive\Desktop\HarvestConnect-main\HarvestConnect-main\backend\venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kotian Ansh\OneDrive\Desktop\HarvestConnect-main\HarvestConnect-main\backend\venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kotian Ansh\OneDrive\Desktop\HarvestConnect-main\HarvestConnect-main\backend\venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kotian Ansh\OneDrive\Desktop\HarvestConnect-main\HarvestConnect-main\backend\venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kotian Ansh\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kotian Ansh\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\Kotian Ansh\OneDrive\Desktop\HarvestConnect-main\HarvestConnect-main\backend\venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kotian Ansh\OneDrive\Desktop\HarvestConnect-main\HarvestConnect-main\backend\venv\Lib\site-packages\google\genai\_api_client.py", line 1214, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "C:\Users\Kotian Ansh\OneDrive\Desktop\HarvestConnect-main\HarvestConnect-main\backend\venv\Lib\site-packages\google\genai\errors.py", line 134, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "C:\Users\Kotian Ansh\OneDrive\Desktop\HarvestConnect-main\HarvestConnect-main\backend\venv\Lib\site-packages\google\genai\errors.py", line 161, in raise_error
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}

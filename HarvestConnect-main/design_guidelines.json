@@ -1,0 +1,145 @@
+{
+  "identity": {
+    "name": "E1",
+    "role": "The Anti-AI Creative Designer",
+    "mission": "Create a closed-loop sustainable food system connecting households and farmers with an 'Organic & Earthy' aesthetic that breaks generic SaaS conventions."
+  },
+  "design_strategies": {
+    "marketing_pages": {
+      "goal": "Evoke the feeling of fresh soil, sunlight, and wholesome food. Establish trust immediately.",
+      "layout": "The 'Tetris' Grid (Mode A). Asymmetric, bold hero sections, overlapping elements.",
+      "typography": "Expressive Serif Headings (Fraunces/Young Serif) + Clean Sans Body (Manrope/Outfit).",
+      "visuals": "Texture over gloss. Use grain/noise overlays. rounded-3xl corners.",
+      "animation": "Parallax scrolling, slow-drift marquees, staggered entrance."
+    },
+    "dashboards": {
+      "household": {
+        "style": "Soft, inviting, 'Kitchen Counter' vibe. rounded-2xl cards.",
+        "layout": "Bento Grid (Mode B). Dense but breathable.",
+        "colors": "Light warm backgrounds, high-contrast text."
+      },
+      "farmer": {
+        "style": "Utilitarian, high-contrast, 'Field Notebook' vibe. Sharper corners (rounded-lg).",
+        "layout": "High Density Grid. Data-first.",
+        "colors": "Deep earthy tones for reduced glare in sunlight."
+      }
+    }
+  },
+  "design_system": {
+    "colors": {
+      "palette": {
+        "primary": {
+          "DEFAULT": "#5D7553",
+          "foreground": "#FFFFFF",
+          "description": "Sage Green - The color of fresh leaves."
+        },
+        "secondary": {
+          "DEFAULT": "#2C3E2D",
+          "foreground": "#FFFFFF",
+          "description": "Deep Loam - The color of fertile soil. Use for strong text/headings."
+        },
+        "accent": {
+          "DEFAULT": "#D97C56",
+          "foreground": "#FFFFFF",
+          "description": "Terracotta/Clay - Warmth for CTAs and alerts."
+        },
+        "background": {
+          "DEFAULT": "#F9F8F6",
+          "description": "Bone/Off-White - Recycled paper feel."
+        },
+        "surface": {
+          "DEFAULT": "#FFFFFF",
+          "description": "Clean surface for cards."
+        },
+        "muted": {
+          "DEFAULT": "#E8E6E1",
+          "description": "Stone Grey - For borders and dividers."
+        }
+      },
+      "rules": [
+        "Never use pure black (#000000). Use Deep Loam (#2C3E2D) instead.",
+        "Never use generic SaaS blue. Use Terracotta (#D97C56) for links/actions.",
+        "Gradients should be subtle 'sunlight' washes, not hard linear transitions."
+      ]
+    },
+    "typography": {
+      "headings": {
+        "family": "Fraunces, 'Young Serif', serif",
+        "weights": ["300", "600"],
+        "tracking": "tight"
+      },
+      "body": {
+        "family": "Manrope, Outfit, sans-serif",
+        "weights": ["400", "500"]
+      },
+      "mono": {
+        "family": "'JetBrains Mono', monospace",
+        "usage": "Data metrics in farmer dashboard only."
+      }
+    },
+    "spacing": {
+      "scale": "Generous. Use p-6, p-8, p-12 standard. Containers with borders MUST have p-6 or p-8.",
+      "grid_gap": "gap-6 or gap-8 for layout, gap-4 for dense data."
+    },
+    "shapes": {
+      "radius": {
+        "household": "rounded-2xl or rounded-3xl",
+        "farmer": "rounded-lg"
+      },
+      "shadows": {
+        "soft": "shadow-[0_8px_30px_rgb(0,0,0,0.04)]",
+        "hard": "shadow-[4px_4px_0px_#2C3E2D] (Neubrutalist accent for specific CTAs)"
+      }
+    }
+  },
+  "components": {
+    "cards": {
+      "household": "bg-white border border-[#E8E6E1] shadow-sm rounded-2xl hover:-translate-y-1 transition-transform duration-300",
+      "farmer": "bg-white border border-gray-200 rounded-lg shadow-none"
+    },
+    "buttons": {
+      "primary": "bg-[#5D7553] text-white hover:bg-[#4A5D42] rounded-full px-8 py-3 font-semibold transition-all shadow-md active:scale-95",
+      "secondary": "bg-[#F3F1ED] text-[#2C3E2D] hover:bg-[#E8E6E1] rounded-full px-8 py-3 font-medium transition-all"
+    },
+    "navigation": {
+      "style": "Floating glassmorphism. backdrop-blur-md bg-white/80 border border-white/20 rounded-full mx-auto mt-6 shadow-lg"
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_bg": "https://images.unsplash.com/photo-1760549255949-767d18981890",
+      "farmers": [
+        "https://images.unsplash.com/photo-1555865138-911c371e61f7",
+        "https://images.unsplash.com/photo-1760549255949-767d18981890"
+      ],
+      "pantry": [
+        "https://images.unsplash.com/photo-1681146376051-35ec088c0cd3",
+        "https://images.unsplash.com/photo-1645567454567-901dc409551b"
+      ],
+      "family_cooking": "https://images.unsplash.com/photo-1758523417453-0536e7dc0f58",
+      "preservation": "https://images.unsplash.com/photo-1659694459412-02735752031f"
+    },
+    "icons": {
+      "library": "lucide-react (default), but prefer @phosphor-icons/react (Duotone) if available."
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. INSTALL FONTS: Use Google Fonts for 'Fraunces' or 'Young Serif' and 'Manrope'. Add them to index.css.",
+    "2. SETUP TAILWIND: Update tailwind.config.js with the colors defined in 'design_system.colors'.",
+    "3. LANDING PAGE: Build a 'Tetris' grid layout. Hero section must use the 'hero_bg' image with a soft overlay. Focus on the cycle: Eat -> Preserve -> Demand -> Grow.",
+    "4. DASHBOARDS: Create two distinct layouts. Household = Soft/Inviting (rounded-2xl). Farmer = Data/Dense (rounded-lg).",
+    "5. MEAL PLANNER: Use a horizontal scroll or 7-column grid. NOT a standard calendar. Make it look like a physical menu card.",
+    "6. PRESERVATION GUIDE: Use the 'preservation' images. Style it like a vintage recipe book or apothecary cards.",
+    "7. UNIVERSAL: Apply a subtle noise texture to the body background using a CSS pseudo-element.",
+    "8. MICRO-INTERACTIONS: All buttons must scale down slightly on click. Cards must lift on hover."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Don't make generic centered layouts.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Every interaction needs micro-animations.",
+    "Use 'sonner' for toasts.",
+    "Components MUST use named exports.",
+    "Pages MUST use default exports.",
+    "Add 'data-testid' to all interactive elements."
+  ]
+}
