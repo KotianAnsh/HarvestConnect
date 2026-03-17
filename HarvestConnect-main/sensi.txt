@@ -1,0 +1,196 @@
+SENSITIVE & IGNORED FILES NOT PUSHED TO GITHUB
+================================================
+
+CRITICAL SECURITY FILES (⚠️ HIGH PRIORITY):
+============================================
+backend/.env
+  - Contains: GEMINI_API_KEY, JWT_SECRET, CORS_ORIGINS
+  - Status: ✅ Not in GitHub (properly ignored by .gitignore)
+  - Action: API key should be rotated immediately
+
+frontend/.env
+  - Contains: REACT_APP_BACKEND_URL
+  - Status: ✅ Not in GitHub (properly ignored by .gitignore)
+  - Action: Safe to keep, only contains localhost URL
+
+DATABASE & STATE FILES:
+======================
+backend/harvest_connect.db
+  - SQLite database with user data, meal plans, demand records
+  - Status: ✅ Not in GitHub
+  - Contains: User credentials (hashed), household profiles, farmer data
+
+PYTHON VIRTUAL ENVIRONMENT & CACHE:
+===================================
+backend/venv/
+  - Python virtual environment with all installed packages
+  - Status: ✅ Not in GitHub (excluded by .gitignore)
+  - Size: ~500MB+ (should never be committed)
+
+backend/__pycache__/
+  - Python bytecode cache files
+  - Status: ✅ Not in GitHub (excluded by .gitignore)
+
+backend/emergentintegrations/__pycache__/
+  - Python bytecode cache for modules
+  - Status: ✅ Not in GitHub (excluded by .gitignore)
+
+backend/emergentintegrations/llm/__pycache__/
+  - Python bytecode cache for LLM module
+  - Status: ✅ Not in GitHub (excluded by .gitignore)
+
+NODE MODULES & BUILD FILES:
+===========================
+frontend/node_modules/
+  - npm dependencies (React, Material-UI, etc.)
+  - Status: ✅ Not in GitHub (excluded by .gitignore)
+  - Size: ~1GB+ (should never be committed)
+
+frontend/build/
+  - Production build artifacts
+  - Status: ✅ Not in GitHub (excluded by .gitignore)
+
+IDE & EDITOR CONFIGURATION:
+===========================
+.vscode/
+  - VS Code workspace settings and extensions
+  - Status: ✅ Not in GitHub (excluded by .gitignore)
+  - Typically contains user-specific settings
+
+.idea/
+  - JetBrains IDE configuration
+  - Status: ✅ Not in GitHub (excluded by .gitignore)
+
+LOG & DEBUG FILES:
+==================
+backend/error_log.txt
+  - Application error logs
+  - Status: ✅ Not in GitHub (excluded by .gitignore)
+
+backend/debug_out.txt
+  - Debug output from test runs
+  - Status: ✅ Not in GitHub (excluded by .gitignore)
+
+backend/gen_error.txt
+  - Generated error logs
+  - Status: ✅ Not in GitHub (excluded by .gitignore)
+
+backend/test_error.py
+  - Test error output
+  - Status: ⚠️ Currently NOT in .gitignore (but should be considered)
+
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+.pnpm-debug.log
+  - npm/yarn package manager logs
+  - Status: ✅ Not in GitHub (excluded by .gitignore)
+  - May contain environment paths and system info
+
+TEST OUTPUT FILES:
+==================
+backend/output.txt
+  - Test output from previous runs
+  - Status: ✅ Not in GitHub (excluded by .gitignore)
+
+backend/new_test_out.txt
+  - New test output
+  - Status: ✅ Not in GitHub (excluded by .gitignore)
+
+backend/test_out.txt
+  - Test output
+  - Status: ✅ Not in GitHub (excluded by .gitignore)
+
+UTILITY & REFERENCE FILES (NOT SENSITIVE):
+==========================================
+backend/models.txt
+  - List of available models
+  - Status: ✅ Not in GitHub
+
+backend/full_models_list.txt
+  - Full list of models
+  - Status: ✅ Not in GitHub
+
+backend/utf8_models.txt
+  - UTF-8 encoded models list
+  - Status: ✅ Not in GitHub
+
+backend/full_response_check.txt
+  - Response validation output
+  - Status: ✅ Not in GitHub
+
+backend/list_models.py
+  - Script to list available models
+  - Status: ✅ Not in GitHub (test script)
+
+backend/list_utf8.py
+  - Script for UTF-8 model listing
+  - Status: ✅ Not in GitHub (test script)
+
+SYSTEM FILES:
+=============
+.DS_Store
+  - macOS system file
+  - Status: ✅ Not in GitHub (excluded by .gitignore)
+
+*.pem
+  - SSL/TLS certificate files
+  - Status: ✅ Not in GitHub (excluded by .gitignore)
+
+dump.rdb
+  - Redis database dump (if using Redis)
+  - Status: ✅ Not in GitHub (excluded by .gitignore)
+
+EMERGENT INTEGRATIONS:
+======================
+backend/emergentintegrations/__init__.py
+  - Module initialization file (can be in GitHub as it's code)
+  - Mock implementation for local testing
+  - Status: ✅ In GitHub (safe - no secrets)
+
+backend/mock_emergent.py
+  - Mock implementation for Emergent LLM integrations
+  - Status: ✅ In GitHub (safe - no secrets)
+
+IMPORTANT NOTES:
+================
+
+✅ SECURITY STATUS: GOOD
+- All .env files are properly excluded by .gitignore
+- No sensitive data found in git history
+- Only 1 commit exists and it contains no secrets
+- All environment variables are read from .env files, not hardcoded
+
+⚠️ ACTION REQUIRED:
+- Rotate/delete the exposed Gemini API key:
+  https://makersuite.google.com/app/apikey
+- Generate a new API key and update backend/.env
+
+📋 RECOMMENDED IMPROVEMENTS:
+
+1. Add these patterns to .gitignore:
+   - .env.local
+   - .env.*.local
+   - .secrets/
+   - *.key
+   - *credentials.json
+
+2. Create backend/.env.example for documentation:
+   GEMINI_API_KEY=your_api_key_here
+   JWT_SECRET=your_secret_here
+   CORS_ORIGINS=http://localhost:3000
+
+3. Never commit or share:
+   - Database files with real data
+   - Log files that may contain sensitive info
+   - Virtual environments or node_modules
+   - IDE configuration with passwords
+
+FILE COUNTS:
+============
+Sensitive/Ignored Files Not Committed: ~25+ files
+Safe Files in GitHub: All source code, documentation
+Database: 1 SQLite file (harvest_connect.db)
+
+LAST CHECKED: March 17, 2026
+ANALYSIS METHOD: Git history, .gitignore verification, local file system scan
